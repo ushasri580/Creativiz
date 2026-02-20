@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop – NovaCart Premium Products</title>
+    <style>
+        /* ==========================================
+           NOVACART - PREMIUM APPLE STYLE THEME
+           Integrated Style from Home Page
+           ========================================== */
+        :root {
+            --primary: #0071e3;
+            --primary-light: #47a1ff;
+            --accent: #ff9500;
+            --success: #34c759;
+            --danger: #ff3b30;
+            --bg-main: #000000;
+            --bg-secondary: #161617;
+            --bg-tertiary: #2d2d2d;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --glass-bg: rgba(22, 22, 23, 0.72);
+            --btn-radius: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.light-mode {
+            --bg-main: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #e8e8ed;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            height: 64px; display: flex; align-items: center;
+        }
+
+        .nav-wrapper {
+            max-width: 1200px; width: 100%; margin: 0 auto;
+            padding: 0 24px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        .nav-menu { display: flex; list-style: none; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-size: 0.9rem; opacity: 0.8; transition: var(--transition-smooth); }
+        .nav-link.active { opacity: 1; color: var(--primary); font-weight: 600; }
+
+        .theme-toggle {
+            background: var(--bg-tertiary); border: none; width: 36px; height: 36px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ===== SHOP LAYOUT ===== */
+        .page-header {
+            margin-top: 64px;
+            padding: 80px 24px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-main));
+        }
+
+        .page-header h1 { font-size: 3rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
+        .page-header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+        .shop-section {
+            max-width: 1200px; margin: 0 auto; padding: 40px 24px;
+            display: grid; grid-template-columns: 280px 1fr; gap: 40px;
+        }
+
+        /* Sidebar Filters */
+        .filters-sidebar {
+            position: sticky; top: 104px; height: fit-content;
+            padding: 24px; border-radius: 24px;
+            background: var(--glass-bg); border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .filters-sidebar h3 { margin-bottom: 24px; font-size: 1.2rem; }
+        .filter-group { margin-bottom: 24px; }
+        .filter-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-secondary); }
+        
+        select, input[type="range"] {
+            width: 100%; padding: 10px; border-radius: 8px;
+            background: var(--bg-tertiary); border: 1px solid var(--border-color);
+            color: var(--text-primary); outline: none;
+        }
+
+        .price-display { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary); }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex; flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image-container {
+            width: 100%; height: 260px; overflow: hidden; background: #fff;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-image { transform: scale(1.1); }
+
+        .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 8px; font-weight: 600; }
+        .product-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); }
+        .product-price { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-top: auto; }
+
+        .btn {
+            border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer;
+            font-weight: 600; transition: var(--transition-smooth); width: 100%; margin-top: 16px;
+        }
+
+        .btn-add { background: var(--primary); color: white; }
+        .btn-add:hover { background: var(--primary-light); }
+        .btn-add:active { transform: scale(0.95); }
+
+        .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); margin-top: 20px;}
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--primary); color: white; padding: 12px 24px; border-radius: 40px;
+            z-index: 2000; opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ===== FOOTER ===== */
+        .footer { padding: 60px 24px; background: var(--bg-secondary); border-top: 1px solid var(--border-color); text-align: center; }
+        .footer-grid { max-width: 1200px; margin: 0 auto 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: left; }
+        .footer-section h4 { margin-bottom: 16px; color: var(--primary); }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 8px; font-size: 0.9rem; opacity: 0.7; }
+        .footer-bottom { border-top: 1px solid var(--border-color); padding-top: 24px; font-size: 0.8rem; opacity: 0.5; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .shop-section { grid-template-columns: 1fr; }
+            .filters-sidebar { position: static; margin-bottom: 24px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-wrapper">
+        <a href="index.html" class="logo">Nova<span>Cart</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link active">Shop</a></li>
+            <li><a href="deals.html" class="nav-link">Deals</a></li>
+            <li><a href="cart.html" class="nav-link">🛒 <span id="cartBadge">0</span></a></li>
+            <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Our Collection</h1>
+    <p>Premium craftsmanship, redefined for your lifestyle.</p>
+</section>
+
+<section class="shop-section">
+    <aside class="filters-sidebar">
+        <h3>Filter & Sort</h3>
+        
+        <div class="filter-group">
+            <label>Category</label>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion</option>
+                <option value="home">Home & Decor</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Max Price</label>
+            <input type="range" id="priceFilter" min="50" max="2000" value="2000">
+            <div class="price-display">
+                <span>$50</span>
+                <span id="priceValue">$2000</span>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label>Sort By</label>
+            <select id="sortFilter">
+                <option value="newest">Newest Arrivals</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+        </div>
+
+        <button class="btn btn-secondary" id="resetFilters">Reset All</button>
+    </aside>
+
+    <div class="products-container">
+        <div id="productsGrid" class="products-grid">
+            <!-- Dynamic Products -->
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-section">
+            <h4>NovaCart</h4>
+            <p>Setting the standard for premium digital commerce with an unwavering focus on design and user experience.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Explore</h4>
+            <ul>
+                <li>MacBook Pro</li>
+                <li>iPhone 15 Pro</li>
+                <li>HomePod Mini</li>
+                <li>Studio Display</li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li>Shipping Policy</li>
+                <li>Returns & Warranty</li>
+                <li>Sustainability</li>
+                <li>Privacy Policy</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 NovaCart Inc. All rights reserved.</p>
+    </div>
+</footer>
+
+<div id="toast" class="toast">Added to cart!</div>
+
+<script>
+    // --- Product Data with High-Quality Images ---
+    const products = [
+        {
+            id: 1,
+            name: "NovaBook Pro M3",
+            category: "electronics",
+            price: 1999,
+            image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 2,
+            name: "Titanium Smartphone 15",
+            category: "electronics",
+            price: 999,
+            image: "https://images.unsplash.com/photo-1592890288564-76628a30a657?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 3,
+            name: "Studio Headphones Pro",
+            category: "electronics",
+            price: 549,
+            image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 4,
+            name: "Minimalist Leather Bag",
+            category: "fashion",
+            price: 249,
+            image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 5,
+            name: "Obsidian Chronograph",
+            category: "fashion",
+            price: 850,
+            image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 6,
+            name: "Ambient Smart Lamp",
+            category: "home",
+            price: 129,
+            image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 7,
+            name: "Ergonomic Mesh Chair",
+            category: "home",
+            price: 699,
+            image: "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+            id: 8,
+            name: "Wireless Charging Pad",
+            category: "electronics",
+            price: 79,
+            image: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?q=80&w=1000&auto=format&fit=crop"
+        }
+    ];
+
+    const productsGrid = document.getElementById('productsGrid');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const priceValueDisplay = document.getElementById('priceValue');
+    const sortFilter = document.getElementById('sortFilter');
+    const resetBtn = document.getElementById('resetFilters');
+
+    // --- Rendering Logic ---
+    function renderProducts(filteredList) {
+        productsGrid.innerHTML = filteredList.map(p => `
+            <div class="product-card" data-category="${p.category}">
+                <div class="product-image-container">
+                    <img src="${p.image}" alt="${p.name}" class="product-image">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">${p.category}</span>
+                    <h2 class="product-name">${p.name}</h2>
+                    <p class="product-price">$${p.price.toLocaleString()}</p>
+                    <button class="btn btn-add" onclick="addToCart('${p.name}')">Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // --- Filtering & Sorting ---
+    function applyFilters() {
+        let filtered = products.filter(p => {
+            const catMatch = categoryFilter.value === 'all' || p.category === categoryFilter.value;
+            const priceMatch = p.price <= parseInt(priceFilter.value);
+            return catMatch && priceMatch;
+        });
+
+        if (sortFilter.value === 'price-low') {
+            filtered.sort((a, b) => a.price - b.price);
+        } else if (sortFilter.value === 'price-high') {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+
+        renderProducts(filtered);
+    }
+
+    // --- Event Listeners ---
+    categoryFilter.addEventListener('change', applyFilters);
+    sortFilter.addEventListener('change', applyFilters);
+    priceFilter.addEventListener('input', (e) => {
+        priceValueDisplay.textContent = `$${e.target.value}`;
+        applyFilters();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        categoryFilter.value = 'all';
+        priceFilter.value = 2000;
+        priceValueDisplay.textContent = '$2000';
+        sortFilter.value = 'newest';
+        renderProducts(products);
+    });
+
+    // --- UI Helpers ---
+    let cartCount = 0;
+    function addToCart(name) {
+        cartCount++;
+        document.getElementById('cartBadge').textContent = cartCount;
+        showToast(`${name} added to bag`);
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // --- Theme Logic ---
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        themeToggle.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Initial Load
+    renderProducts(products);
+</script>
+</body>
+</html>

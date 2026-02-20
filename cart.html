@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart – NovaCart</title>
+    <style>
+        /* ==========================================
+           NOVACART - PREMIUM APPLE STYLE THEME
+           Integrated Style for Cart & Checkout
+           ========================================== */
+        :root {
+            --primary: #0071e3;
+            --primary-light: #47a1ff;
+            --accent: #ff9500;
+            --success: #34c759;
+            --danger: #ff3b30;
+            --bg-main: #000000;
+            --bg-secondary: #161617;
+            --bg-tertiary: #2d2d2d;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --glass-bg: rgba(22, 22, 23, 0.72);
+            --btn-radius: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.light-mode {
+            --bg-main: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #e8e8ed;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            height: 64px; display: flex; align-items: center;
+        }
+
+        .nav-wrapper {
+            max-width: 1200px; width: 100%; margin: 0 auto;
+            padding: 0 24px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        .nav-menu { display: flex; list-style: none; gap: 32px; align-items: center; }
+        .nav-link { text-decoration: none; color: var(--text-primary); font-size: 0.9rem; opacity: 0.8; transition: var(--transition-smooth); }
+        .nav-link.active { opacity: 1; color: var(--primary); font-weight: 600; }
+
+        .cart-badge { background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; margin-left: 4px; }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-top: 64px;
+            padding: 80px 24px 40px;
+            text-align: center;
+        }
+
+        .page-header h1 { font-size: 3rem; letter-spacing: -1.5px; margin-bottom: 8px; }
+        .page-header p { color: var(--text-secondary); }
+
+        /* ===== CART LAYOUT ===== */
+        .cart-section { max-width: 1200px; margin: 0 auto 60px; padding: 0 24px; }
+        
+        .empty-cart-state {
+            padding: 100px 40px; text-align: center;
+            border-radius: 32px; background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .empty-icon { font-size: 5rem; margin-bottom: 24px; display: block; }
+
+        .cart-content { display: grid; grid-template-columns: 1fr 380px; gap: 40px; }
+
+        .cart-items-container h2 { font-size: 1.5rem; margin-bottom: 24px; }
+        
+        .cart-item {
+            display: grid; grid-template-columns: 100px 1fr auto;
+            gap: 24px; padding: 24px; border-radius: 20px;
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            margin-bottom: 16px; align-items: center;
+            transition: var(--transition-smooth);
+        }
+        .cart-item:hover { border-color: var(--primary); }
+
+        .cart-item img { width: 100px; height: 100px; object-fit: cover; border-radius: 12px; background: white; }
+        .item-details h3 { font-size: 1.1rem; margin-bottom: 4px; }
+        .item-details p { color: var(--primary); font-weight: 700; }
+
+        .item-controls { text-align: right; }
+        .quantity-btn { 
+            background: var(--bg-tertiary); border: 1px solid var(--border-color); 
+            color: var(--text-primary); padding: 4px 10px; border-radius: 6px; cursor: pointer;
+        }
+        .item-quantity { margin: 0 12px; font-weight: 600; }
+        .remove-link { 
+            display: block; margin-top: 12px; font-size: 0.8rem; color: var(--danger); 
+            text-decoration: none; cursor: pointer; opacity: 0.7;
+        }
+        .remove-link:hover { opacity: 1; }
+
+        /* Summary Card */
+        .cart-summary {
+            padding: 32px; border-radius: 24px; background: var(--glass-bg);
+            border: 1px solid var(--border-color); height: fit-content;
+            position: sticky; top: 100px;
+        }
+        .cart-summary h2 { margin-bottom: 24px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; opacity: 0.8; }
+        .summary-row.total { border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 16px; opacity: 1; font-weight: 700; font-size: 1.3rem; }
+
+        /* ===== RECOMMENDED ===== */
+        .recommended-section { max-width: 1200px; margin: 100px auto; padding: 0 24px; }
+        .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+        }
+        .product-card {
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 20px; overflow: hidden; text-align: center; padding-bottom: 20px;
+        }
+        .product-card img { width: 100%; height: 240px; object-fit: cover; background: white; }
+        .product-card h4 { margin: 16px 0 8px; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block; padding: 16px 24px; border-radius: 12px;
+            text-decoration: none; font-weight: 600; cursor: pointer;
+            transition: var(--transition-smooth); border: none; text-align: center;
+        }
+        .btn-primary { background: var(--primary); color: white; width: 100%; margin-bottom: 12px; }
+        .btn-primary:hover { background: var(--primary-light); }
+        .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); width: 100%; }
+
+        /* ===== MODALS ===== */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center; z-index: 2000;
+        }
+        .modal-content {
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            padding: 40px; border-radius: 32px; max-width: 500px; width: 90%;
+            position: relative; text-align: center;
+        }
+        .modal-close { position: absolute; top: 20px; right: 24px; font-size: 2rem; cursor: pointer; background: none; border: none; color: var(--text-primary); }
+        .checkout-details { text-align: left; margin: 24px 0; }
+        .checkout-info { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+        .checkout-info h3 { font-size: 0.9rem; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
+        
+        .confirmation-icon { font-size: 4rem; color: var(--success); margin-bottom: 20px; }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--primary); color: white; padding: 12px 24px; border-radius: 40px;
+            z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        @media (max-width: 900px) {
+            .cart-content { grid-template-columns: 1fr; }
+            .cart-summary { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-wrapper">
+        <a href="index.html" class="logo">Nova<span>Cart</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="deals.html" class="nav-link">Deals</a></li>
+            <li><a href="cart.html" class="nav-link active">🛒 <span id="cartBadge">0</span></a></li>
+            <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="page-header">
+    <h1>Your Bag</h1>
+    <p>Review your selection of premium essentials.</p>
+</section>
+
+<section class="cart-section">
+    <!-- Empty Cart State -->
+    <div id="emptyCartState" class="empty-cart-state">
+        <span class="empty-icon">🛍️</span>
+        <h2>Your bag is empty</h2>
+        <p style="margin-bottom: 32px; opacity: 0.7;">Quality takes time. Discover something extraordinary today.</p>
+        <a href="shop.html" class="btn btn-primary" style="max-width: 300px;">Continue Shopping</a>
+    </div>
+
+    <!-- Cart Content -->
+    <div id="cartContent" class="cart-content" style="display: none;">
+        <div class="cart-items-container">
+            <h2>Current Items</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Dynamic Items -->
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Summary</h2>
+            <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Express Shipping</span><span id="shipping">$15.00</span></div>
+            <div class="summary-row"><span>Estimated Tax (10%)</span><span id="tax">$0.00</span></div>
+            <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+            <button id="checkoutBtn" class="btn btn-primary">Proceed to Checkout</button>
+            <a href="shop.html" class="btn btn-secondary">Add More Items</a>
+        </div>
+    </div>
+</section>
+
+<section class="recommended-section">
+    <h2 class="section-title">You Might Also Like</h2>
+    <div id="recommendedProducts" class="products-grid">
+        <!-- Dynamic Recommendations -->
+    </div>
+</section>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <h2>Confirm Order</h2>
+        <div class="checkout-details">
+            <div class="checkout-info">
+                <h3>Delivery</h3>
+                <p>One Infinite Loop, Cupertino, CA 95014</p>
+            </div>
+            <div class="checkout-info">
+                <h3>Payment</h3>
+                <p>Apple Pay •••• 8810</p>
+            </div>
+        </div>
+        <div style="margin-bottom: 24px;">
+            <p style="opacity: 0.7; font-size: 0.9rem;">Order Total</p>
+            <h1 id="checkoutTotal" style="color: var(--primary);">$0.00</h1>
+        </div>
+        <button id="completeCheckoutBtn" class="btn btn-primary">Confirm & Pay</button>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmationModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="confirmation-icon">✓</div>
+        <h2>Order Confirmed</h2>
+        <p style="opacity: 0.7; margin: 12px 0 24px;">Your premium selection is being prepared for shipment.</p>
+        <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 32px;">Order ID: #NC-2026-X8Y</p>
+        <button class="btn btn-primary" onclick="window.location.href='index.html'">Return Home</button>
+    </div>
+</div>
+
+<div id="toast" class="toast">Updated bag</div>
+
+<script>
+    // --- Mock Persistence & Data ---
+    let cart = JSON.parse(localStorage.getItem('novaCart')) || [
+        { id: 1, name: "NovaBook Pro M3", price: 1999, qty: 1, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=300" },
+        { id: 3, name: "Studio Headphones Pro", price: 549, qty: 1, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=300" }
+    ];
+
+    const recommended = [
+        { name: "iPhone 15 Pro", price: 999, img: "https://images.unsplash.com/photo-1592890288564-76628a30a657?auto=format&fit=crop&q=80&w=500" },
+        { name: "Obsidian Watch", price: 799, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=500" },
+        { name: "Minimalist Sleeve", price: 129, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=500" }
+    ];
+
+    // --- Core UI Logic ---
+    function updateUI() {
+        const emptyState = document.getElementById('emptyCartState');
+        const content = document.getElementById('cartContent');
+        const container = document.getElementById('cartItems');
+        const badge = document.getElementById('cartBadge');
+
+        badge.textContent = cart.reduce((acc, item) => acc + item.qty, 0);
+        localStorage.setItem('novaCart', JSON.stringify(cart));
+
+        if (cart.length === 0) {
+            emptyState.style.display = 'block';
+            content.style.display = 'none';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+        content.style.display = 'grid';
+
+        container.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <img src="${item.img}" alt="${item.name}">
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p>$${item.price.toLocaleString()}</p>
+                </div>
+                <div class="item-controls">
+                    <button class="quantity-btn" onclick="changeQty(${idx}, -1)">−</button>
+                    <span class="item-quantity">${item.qty}</span>
+                    <button class="quantity-btn" onclick="changeQty(${idx}, 1)">+</button>
+                    <a class="remove-link" onclick="removeItem(${idx})">Remove from Bag</a>
+                </div>
+            </div>
+        `).join('');
+
+        calculateTotals();
+    }
+
+    function calculateTotals() {
+        const sub = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+        const shipping = sub > 0 ? 15 : 0;
+        const tax = sub * 0.1;
+        const total = sub + shipping + tax;
+
+        document.getElementById('subtotal').textContent = `$${sub.toLocaleString()}`;
+        document.getElementById('shipping').textContent = `$${shipping.toLocaleString()}`;
+        document.getElementById('tax').textContent = `$${tax.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('total').textContent = `$${total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        document.getElementById('checkoutTotal').textContent = `$${total.toLocaleString()}`;
+    }
+
+    function changeQty(idx, delta) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty < 1) removeItem(idx);
+        else {
+            showToast("Bag updated");
+            updateUI();
+        }
+    }
+
+    function removeItem(idx) {
+        cart.splice(idx, 1);
+        showToast("Item removed");
+        updateUI();
+    }
+
+    function renderRecommended() {
+        const recGrid = document.getElementById('recommendedProducts');
+        recGrid.innerHTML = recommended.map(p => `
+            <div class="product-card">
+                <img src="${p.img}" alt="${p.name}">
+                <h4>${p.name}</h4>
+                <p style="color: var(--primary); font-weight: 600;">$${p.price}</p>
+                <button class="btn btn-secondary" style="margin-top: 15px; padding: 10px; font-size: 0.8rem; width: 80%;" onclick="addToBag('${p.name}', ${p.price}, '${p.img}')">Add to Bag</button>
+            </div>
+        `).join('');
+    }
+
+    function addToBag(name, price, img) {
+        const existing = cart.find(i => i.name === name);
+        if (existing) existing.qty++;
+        else cart.push({ id: Date.now(), name, price, qty: 1, img });
+        showToast("Added to bag!");
+        updateUI();
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // --- Checkout Logic ---
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const modal = document.getElementById('checkoutModal');
+    const confirmModal = document.getElementById('confirmationModal');
+
+    checkoutBtn.addEventListener('click', () => modal.style.display = 'flex');
+    document.getElementById('closeModal').addEventListener('click', () => modal.style.display = 'none');
+    
+    document.getElementById('completeCheckoutBtn').addEventListener('click', () => {
+        modal.style.display = 'none';
+        confirmModal.style.display = 'flex';
+        cart = [];
+        updateUI();
+    });
+
+    // --- Theme Logic ---
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        themeToggle.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Initial Load
+    updateUI();
+    renderRecommended();
+</script>
+</body>
+</html>

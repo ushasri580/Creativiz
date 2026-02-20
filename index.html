@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NovaCart – Premium Festive Shopping</title>
+    <style>
+        /* ==========================================
+           NOVACART - PREMIUM APPLE STYLE THEME
+           Glassmorphism, Soft Gradients, Glow Effects
+           ========================================== */
+
+        :root {
+            /* Color Palette */
+            --primary: #0071e3;
+            --primary-light: #47a1ff;
+            --accent: #ff9500;
+            --accent-light: #ffb347;
+            --success: #34c759;
+            --danger: #ff3b30;
+            
+            /* Backgrounds (Dark Mode Default) */
+            --bg-main: #000000;
+            --bg-secondary: #161617;
+            --bg-tertiary: #2d2d2d;
+            
+            /* Text */
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            
+            /* Interaction & Glass */
+            --border-color: rgba(255, 255, 255, 0.12);
+            --glass-bg: rgba(22, 22, 23, 0.72);
+            --btn-radius: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-glow: 0 0 20px rgba(0, 113, 227, 0.2);
+
+            /* Hero Image */
+            --hero-img: url('https://images.unsplash.com/photo-1611186871348-b1ec696e52c9?q=80&w=2070&auto=format&fit=crop');
+        }
+
+        /* ===== LIGHT MODE OVERRIDES ===== */
+        body.light-mode {
+            --bg-main: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #e8e8ed;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            height: 64px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: var(--hero-img);
+            background-size: cover;
+            background-position: center;
+            padding: 0 24px;
+        }
+
+        /* Gradient Overlay for Readability */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+
+        body.light-mode .hero::before {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.5));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 48px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-content h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            appearance: none;
+            border: none;
+            outline: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--btn-radius);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            user-select: none;
+            text-decoration: none;
+            margin: 8px;
+        }
+
+        .btn.primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 113, 227, 0.2);
+        }
+
+        .btn.primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn.secondary:hover {
+            background: var(--text-primary);
+            color: var(--bg-main);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 48px 24px;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; } /* Simplified for demo */
+            .hero-content {
+                padding: 32px 24px;
+                border-radius: 24px;
+            }
+            .hero-content h1 { font-size: 2.2rem; }
+            .btn { width: 100%; margin: 8px 0; }
+        }
+    </style>
+</head>
+<body class="home-page">
+
+<nav class="navbar">
+    <div class="nav-wrapper">
+        <a href="#" class="logo">Nova<span>Cart</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="shop.html" class="nav-link">Shop</a></li>
+            <li><a href="deals.html" class="nav-link">Deals</a></li>
+            <li><a href="cart.html" class="nav-link">🛒 <span id="cartBadge">0</span></a></li>
+            <li><button class="theme-toggle" id="themeToggle">🌙</button></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Premium Festive Shopping <span>Redefined</span></h1>
+        <p>Discover curated collections with uncompromising quality and Apple-inspired elegance.</p>
+        <div class="hero-actions">
+            <a href="shop.html" class="btn primary" onclick="showToast('Loading collection...')">Explore Collection</a>
+            <a href="deals.html" class="btn secondary" onclick="showToast('Fetching latest deals...')">View Deals</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 NovaCart. All rights reserved. Designed for the future of commerce.</p>
+</footer>
+
+<div id="toast" class="toast">Action completed successfully!</div>
+
+<script>
+    // --- Theme Logic ---
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        const isLight = body.classList.contains('light-mode');
+        themeToggle.textContent = isLight ? '☀️' : '🌙';
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        
+        showToast(isLight ? "Light Mode Enabled" : "Dark Mode Enabled");
+    });
+
+    // --- Toast Logic ---
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // --- Cart Simulation ---
+    let cartCount = 0;
+    const cartBadge = document.getElementById('cartBadge');
+    
+    // Add logic to update cart count if items were clicked
+    function updateCart(amt) {
+        cartCount += amt;
+        cartBadge.textContent = cartCount;
+        cartBadge.style.color = "var(--accent)";
+        setTimeout(() => cartBadge.style.color = "", 500);
+    }
+
+    // Window load animation refinement
+    window.addEventListener('load', () => {
+        console.log("NovaCart Engine Ready.");
+    });
+</script>
+</body>
+</html>
